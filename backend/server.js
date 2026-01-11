@@ -1,0 +1,16 @@
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+const mongoose = require("mongoose");
+const app = express();
+app.use(cors());
+app.use(express.json());
+mongoose.connect(process.env.MONGO_URI).then(() => console.log("MongoDB connected"));
+app.use("/api/auth", require("./src/routes/auth"));
+app.use("/api/users", require("./src/routes/users"));
+app.use("/api/casinos", require("./src/routes/casino"));
+app.use("/api/leaderboard", require("./src/routes/leaderboard"));
+app.use("/api/giveaways", require("./src/routes/giveaways"));
+app.use("/api/wallets", require("./src/routes/wallets"));
+app.get("/", (req, res) => res.send("GETSOME backend API"));
+app.listen(process.env.PORT || 5000, () => console.log("Server running"));
